@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e6dfca">
+<title>Hasan Ali Usta, iş var!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Semi+Condensed:wght@500;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--duvar:#e6dfca;--yag:#1d211e;--govde:#3d6b5a;--govde-koyu:#2a4d41;--kirmizi:#c8321f;--kagit:#fbf6e6;--murekkep:#1f3f9a}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Barlow Semi Condensed',system-ui,sans-serif;font-size:1.1rem;font-weight:500;color:var(--yag);
+  background:var(--duvar);min-height:100dvh;overflow-x:hidden}
+main{position:relative;z-index:1;background:var(--duvar);min-height:100dvh;display:flex;flex-direction:column;align-items:center}
+header{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:32px 20px 8px;min-height:190px}
+h1{font-family:'Alfa Slab One',serif;font-weight:400;line-height:1.08;font-size:clamp(2.2rem,10.5vw,4.2rem);text-wrap:balance}
+.kutlama h1{color:var(--kirmizi);animation:vur .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes vur{from{transform:scale(.6) rotate(-4deg)}}
+.tezgah{width:100%;max-width:760px}
+#sahne{display:block;width:100%;height:320px}
+.panel{position:relative;margin-top:-2px;background:linear-gradient(var(--govde),var(--govde-koyu));padding:20px 18px 32px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:270px}
+.dugmeler{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+button{font:700 1.2rem 'Barlow Semi Condensed',system-ui,sans-serif;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#ana{width:min(100%,340px);padding:18px 20px;font-size:1.4rem;color:#fff;background:#187a3c;border-radius:12px;
+  border:5px solid var(--yag);box-shadow:inset 0 2px 0 #ffffff55,inset 0 -6px 0 #0d5426}
+#ana:active{box-shadow:inset 0 5px 0 #0d5426}
+#kac{background:none;color:#e9f1ec;padding:10px 16px;font-size:1.05rem;text-decoration:underline;text-underline-offset:4px;transition:transform .18s}
+/* Makine etiketi: sac levha, dört perçin */
+.etiket{width:min(100%,340px);padding:14px 24px;color:var(--yag);border-radius:5px;
+  background:radial-gradient(circle at 10px 10px,#555 3px,transparent 4px),radial-gradient(circle at calc(100% - 10px) 10px,#555 3px,transparent 4px),
+  radial-gradient(circle at 10px calc(100% - 10px),#555 3px,transparent 4px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),#555 3px,transparent 4px),
+  linear-gradient(100deg,#c9cbc6,#eceeea 45%,#b9bcb6)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+dt{font-weight:500}
+dd{font-weight:700;text-align:right}
+/* İş emri: tükenmezle doldurulmuş kâğıt */
+.isemri{width:min(100%,400px);background:var(--kagit);padding:18px 20px 20px;transform:rotate(-1.2deg);box-shadow:0 8px 18px #0005}
+.isemri h2{font:700 1.25rem 'Barlow Semi Condensed',sans-serif;padding-bottom:8px;border-bottom:2px solid var(--yag)}
+.isemri dl{display:block}
+.isemri dl div{display:flex;align-items:baseline;gap:12px;padding:7px 0 4px;border-bottom:1px solid #b9b196}
+.isemri dt{flex:0 0 76px}
+.isemri dd{flex:1;text-align:left;font-family:Kalam,cursive;color:var(--murekkep);line-height:1.25}
+#parca{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+/* Yalnız ses isteniyor: oynatıcı sayfanın arkasında */
+.ses-kaynagi{position:fixed;left:0;top:0;width:200px;height:200px;z-index:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.kutlama h1{animation:none}}
+</style>
+</head>
+<body>
+<div class="ses-kaynagi" aria-hidden="true"><div id="oynatici"></div></div>
+
+<main id="sayfa">
+  <header>
+    <h1 id="baslik">Hasan Ali Usta, iş var!</h1>
+    <p id="alt">Sesini aç, tornayı çalıştır.</p>
+  </header>
+  <div class="tezgah">
+    <canvas id="sahne" role="img" aria-label="Siyah çubuktan doğum günü pastası işleyen kara torna"></canvas>
+    <div class="panel">
+      <div class="dugmeler">
+        <button id="ana">Doğum günü için tıkla</button>
+        <button id="kac">Paydostan sonra bakarım</button>
+      </div>
+      <div class="etiket" id="etiket">
+        <dl>
+          <dt>Model</dt><dd>Hasan Ali</dd>
+          <dt>Tip</dt><dd>Kara tornacı</dd>
+          <dt>Çalışma süresi</dt><dd>22 yıl</dd>
+          <dt>Yakıt</dt><dd>Çay</dd>
+        </dl>
+      </div>
+      <div class="isemri" id="isemri" hidden>
+        <h2>İş emri No: 22</h2>
+        <dl>
+          <div><dt>Parça</dt><dd>Emmi oğlu, 1 adet. Yedeği yok.</dd></div>
+          <div><dt>Yaş</dt><dd>22 (tolerans ±0,02)</dd></div>
+          <div><dt>Salgı</dt><dd>Kendinde yok, kafada biraz var.</dd></div>
+          <div><dt>Not</dt><dd>Pasta senden. Talaşı süpürmeden eve gitmek yok!</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</main>
+<canvas id="parca" aria-hidden="true"></canvas>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---------- Şarkı ---------- */
+const BASLANGIC = 107; // 1:47
+let oynatici, hazir = false, calsin = false;
+function onYouTubeIframeAPIReady(){
+  oynatici = new YT.Player('oynatici', {
+    width: 200, height: 200, videoId: 'NCVvc_GjNYo',
+    playerVars: {playsinline: 1, controls: 0, disablekb: 1, start: BASLANGIC},
+    events: {
+      onReady: () => { hazir = true; if(calsin) oynatici.playVideo(); },
+      onStateChange: e => {
+        if(e.data === 0){ oynatici.seekTo(BASLANGIC, true); oynatici.playVideo(); }
+      }
+    }
+  });
+}
+
+/* ---------- Torna sahnesi ---------- */
+const sahne = $('sahne'), s = sahne.getContext('2d');
+const parca = $('parca'), k = parca.getContext('2d');
+const sakin = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const H = 320, CY = 150, KIZAK = 236, L = 157, HAM = 50;
+// Pasonun yarıçapı ve bittiği yer: üç paso = üç katlı pasta
+const PASOLAR = [{r: 46, son: 8}, {r: 34, son: 62}, {r: 21, son: 112}];
+const PASO_SN = 1.7, ARA = .35, KESIM = PASOLAR.length * (PASO_SN + ARA);
+let W = 0, aci = 0, devir = 0, t = -1, onceki = 0, mum = false, bitti = false, profil;
+const sifirla = () => { profil = new Array(L).fill(HAM); };
+sifirla();
+
+function boyutla(){
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = sahne.clientWidth;
+  sahne.width = W * d; sahne.height = H * d; s.setTransform(d, 0, 0, d, 0, 0);
+  parca.width = innerWidth * d; parca.height = innerHeight * d; k.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener('resize', boyutla); boyutla();
+
+const sinir = (v, a, b) => Math.max(a, Math.min(b, v));
+const yumusak = v => { v = sinir(v, 0, 1); return v * v * (3 - 2 * v); };
+function silindir(y, r, renkler){
+  const g = s.createLinearGradient(0, y - r, 0, y + r);
+  renkler.forEach((c, i) => g.addColorStop(i / (renkler.length - 1), c));
+  return g;
+}
+const CELIK = ['#6d7478', '#f4f7f7', '#c3cacc', '#8b9397', '#4c5255'];
+const DOKUM = ['#23282a', '#6b7377', '#454c4f', '#23282a'];
+const SIYAH = ['#0f0f0e', '#4d4741', '#2a2724', '#0f0f0e'];
+function kutu(x, y, w, h, r, renk){ s.fillStyle = renk; s.beginPath(); s.roundRect(x, y, w, h, r); s.fill(); }
+
+function isParcasi(){ // merkez ekseni y=0, sol ucu x=0
+  let i = 0;
+  while(i < L){
+    let j = i; while(j < L && profil[j] === profil[i]) j++;
+    const r = profil[i];
+    s.fillStyle = silindir(0, r, r === HAM ? SIYAH : CELIK);
+    s.fillRect(i, -r, j - i + .5, r * 2);
+    if(r === HAM){ // tufal lekeleri dönüşü gösterir
+      s.fillStyle = '#8a6a4a66';
+      for(let n = 0; n < 16; n++){
+        const x = (n * 37) % L, f = aci + n * 2.4;
+        if(x >= i && x + 9 < j && Math.cos(f) > 0) s.fillRect(x, Math.sin(f) * r, 9, 3 * Math.cos(f) + 1);
+      }
+    }
+    i = j;
+  }
+}
+
+function kremaliPasta(x, q){
+  const katlar = [[0, 46], [62, 34], [112, 21]], ust = [62, 112, L];
+  katlar.forEach(([, r], i) => {
+    const y = KIZAK - ust[i], p = yumusak(q * 3 - i);
+    if(p <= 0) return;
+    s.fillStyle = '#fff4dd'; s.beginPath(); s.moveTo(x - r - 3, y - 4); s.lineTo(x + r + 3, y - 4);
+    const n = Math.round(r / 5), adim = (r * 2 + 6) / n;
+    for(let a = 0; a < n; a++){
+      const sag = x + r + 3 - a * adim, d = (10 + (a * 7 % 3) * 5) * p;
+      s.lineTo(sag, y + d * .5);
+      s.quadraticCurveTo(sag - adim / 2, y + d * 1.7, sag - adim, y + d * .5);
+    }
+    s.closePath(); s.fill();
+  });
+  if(q < 1) return;
+  s.font = "32px 'Alfa Slab One',serif"; s.textAlign = 'center'; s.lineWidth = 5; s.lineJoin = 'round';
+  [-13, 13].forEach((dx, i) => {
+    const y = KIZAK - L - 5;
+    s.strokeStyle = '#fff4dd'; s.strokeText('2', x + dx, y);
+    s.fillStyle = '#c8321f'; s.fillText('2', x + dx, y);
+    if(mum){
+      const o = Math.sin(onceki / 90 + i * 2) * 2, fy = y - 27;
+      for(const [b, renk] of [[1, '#ef7d1a'], [.55, '#ffe27a']]){
+        s.fillStyle = renk; s.beginPath(); s.moveTo(x + dx + o, fy - 19 * b);
+        s.quadraticCurveTo(x + dx + 9 * b, fy - 3, x + dx, fy);
+        s.quadraticCurveTo(x + dx - 9 * b, fy - 3, x + dx + o, fy - 19 * b); s.fill();
+      }
+    }
+  });
+}
+
+function sahneCiz(dt){
+  s.clearRect(0, 0, W, H);
+  const kafa = Math.max(70, Math.min(W * .2, 170)), wx = kafa + 36, pastaX = wx + L / 2;
+  const calisiyor = t >= 0 && t < KESIM + .2;
+  devir += ((calisiyor ? 15 : 0) - devir) * Math.min(1, dt * 3);
+  aci += devir * dt;
+
+  // Kesim
+  let takimX = L + 16, takimR = HAM + 6, kesiyor = false;
+  if(t >= 0 && t < KESIM){
+    const n = Math.floor(t / (PASO_SN + ARA)), ic = t - n * (PASO_SN + ARA), p = PASOLAR[n];
+    for(let m = 0; m < n; m++) for(let x = PASOLAR[m].son; x < L; x++) profil[x] = Math.min(profil[x], PASOLAR[m].r);
+    if(ic < PASO_SN){
+      takimX = L + 8 - (L + 8 - p.son) * (ic / PASO_SN); takimR = p.r;
+      for(let x = Math.max(0, Math.ceil(takimX)); x < L; x++) profil[x] = Math.min(profil[x], p.r);
+      kesiyor = takimX < L;
+    } else {
+      const g = (ic - PASO_SN) / ARA; takimX = p.son + (L + 8 - p.son) * g; takimR = HAM + 6;
+    }
+  } else if(t >= KESIM){
+    for(const p of PASOLAR) for(let x = p.son; x < L; x++) profil[x] = Math.min(profil[x], p.r);
+  }
+  const kalk = t < 0 ? 0 : yumusak((t - KESIM - .3) / 1);
+  const kacis = kalk * 40;
+
+  // Kızak ve gövde
+  s.fillStyle = '#3d6b5a'; s.fillRect(0, KIZAK + 18, W, H);
+  s.fillStyle = silindir(KIZAK + 9, 9, ['#eef1f0', '#8d9598', '#596063']); s.fillRect(0, KIZAK, W, 18);
+  s.fillStyle = '#1d211e55'; s.fillRect(0, KIZAK + 18, W, 5);
+  // Ana mil (vida)
+  s.fillStyle = silindir(292, 5, CELIK); s.fillRect(0, 287, W, 10);
+  s.strokeStyle = '#3b4144'; s.lineWidth = 1; s.beginPath();
+  for(let x = (aci * 2) % 7; x < W; x += 7){ s.moveTo(x, 287); s.lineTo(x + 4, 297); } s.stroke();
+
+  // Fener mili kutusu
+  kutu(-12, 62, kafa + 4, KIZAK - 60, 12, '#3d6b5a');
+  kutu(-12, 62, kafa + 4, 14, [12, 12, 0, 0], '#5a8a77');
+  for(const [y, a] of [[108, -.7], [160, .5]]){
+    const kx = kafa / 2 - 6;
+    s.fillStyle = '#1d211e'; s.beginPath(); s.arc(kx, y, 13, 0, 7); s.fill();
+    s.strokeStyle = '#d9dedc'; s.lineWidth = 5; s.lineCap = 'round'; s.beginPath(); s.moveTo(kx, y);
+    s.lineTo(kx + Math.sin(a) * 25, y - Math.cos(a) * 25); s.stroke();
+    s.fillStyle = '#c8321f'; s.beginPath(); s.arc(kx + Math.sin(a) * 27, y - Math.cos(a) * 27, 6, 0, 7); s.fill();
+  }
+
+  // Punta (gezer punta) sağda
+  const px = wx + L + kacis;
+  s.fillStyle = silindir(CY, 9, CELIK);
+  s.beginPath(); s.moveTo(px - 3, CY); s.lineTo(px + 14, CY - 9); s.lineTo(px + 34, CY - 9); s.lineTo(px + 34, CY + 9); s.lineTo(px + 14, CY + 9); s.fill();
+  kutu(px + 30, CY - 30, 62, 60, 10, '#3d6b5a'); kutu(px + 30, CY - 30, 62, 11, [10, 10, 0, 0], '#5a8a77');
+  s.fillStyle = '#345d4e'; s.beginPath(); s.moveTo(px + 40, CY + 29); s.lineTo(px + 82, CY + 29); s.lineTo(px + 94, KIZAK); s.lineTo(px + 28, KIZAK); s.fill();
+
+  // Ayna ve ayaklar
+  s.fillStyle = silindir(CY, 66, DOKUM); s.beginPath(); s.roundRect(kafa - 8, CY - 66, 34, 132, 4); s.fill();
+  s.fillStyle = '#0c0e0f';
+  for(let n = 0; n < 6; n++){ const f = aci + n * Math.PI / 3; if(Math.cos(f) > .1) s.fillRect(kafa + 3, CY + Math.sin(f) * 60 - 4 * Math.cos(f), 11, 8 * Math.cos(f)); }
+  const ayaklar = [0, 1, 2].map(n => aci + .5 + n * Math.PI * 2 / 3);
+  const ayak = f => { const y = CY + Math.sin(f) * 48; kutu(kafa + 26, y - 9, 20, 18, 3, Math.cos(f) > 0 ? '#aeb6b8' : '#5b6265'); };
+  ayaklar.filter(f => Math.cos(f) <= 0).forEach(ayak);
+
+  if(kalk === 0){ s.save(); s.translate(wx, CY); isParcasi(); s.restore(); }
+  ayaklar.filter(f => Math.cos(f) > 0).forEach(ayak);
+
+  // Araba, kalemlik, kesici
+  const ax = wx + takimX + kalk * 62, ay = CY + takimR;
+  kutu(ax - 6, KIZAK - 12, 74, 62, 6, '#4d7d6a'); kutu(ax - 6, KIZAK - 12, 74, 9, [6, 6, 0, 0], '#aeb6b8');
+  s.strokeStyle = '#d9dedc'; s.lineWidth = 4; s.beginPath(); s.arc(ax + 31, KIZAK + 27, 13, 0, 7); s.stroke();
+  const el = -takimX / 14; s.fillStyle = '#1d211e'; s.beginPath(); s.arc(ax + 31 + Math.cos(el) * 13, KIZAK + 27 + Math.sin(el) * 13, 5, 0, 7); s.fill();
+  kutu(ax + 14, ay + 6, 36, Math.max(10, KIZAK - 12 - ay - 6), 3, '#353b3e');
+  s.fillStyle = '#c9d0d2'; s.beginPath(); s.moveTo(ax, ay); s.lineTo(ax + 9, ay + 1); s.lineTo(ax + 40, ay + 8); s.lineTo(ax + 40, ay + 18); s.lineTo(ax + 8, ay + 14); s.fill();
+  s.fillStyle = '#f0b92b'; s.beginPath(); s.moveTo(ax, ay); s.lineTo(ax + 9, ay + 1); s.lineTo(ax + 5, ay + 9); s.fill();
+
+  // Parça tezgâhtan kalkıp pastaya dönüşür
+  if(kalk > 0){
+    s.save(); s.translate(pastaX, CY + (KIZAK - L / 2 - CY) * kalk); s.rotate(-Math.PI / 2 * kalk); s.translate(-L / 2, 0); isParcasi(); s.restore();
+    if(kalk === 1) kremaliPasta(pastaX, sinir((t - KESIM - 1.3) / .8, 0, 1));
+  }
+
+  if(kesiyor){
+    const b = sahne.getBoundingClientRect();
+    if(Math.random() < dt * 28) talas(b.left + ax, b.top + ay, -1 - Math.random() * 4, -2 - Math.random() * 6);
+  }
+  if(t > KESIM + 2.2 && !bitti){
+    bitti = mum = true; $('ana').hidden = false; $('ana').textContent = 'Dilek tut, mumları söndür'; $('alt').textContent = 'Pastan hazır usta, ölçüsü tam.'; kutla();
+  }
+}
+
+/* ---------- Konfeti ve talaş ---------- */
+let parcalar = [];
+const RENK = ['#c8321f', '#f0b92b', '#187a3c', '#1f3f9a', '#ffffff'];
+const TALAS = ['#7d8790', '#4a63a8', '#c08a2e', '#aab3b8']; // çeliğin menevişlenme renkleri
+function talas(x, y, vx, vy){ parcalar.push({x, y, vx, vy, r: Math.random() * 6, b: 3 + Math.random() * 4, renk: TALAS[Math.random() * 4 | 0], kivrik: true}); }
+function patlat(x, y, adet = 80){
+  for(let i = 0; i < adet; i++){
+    const f = Math.random() * 7, h = 3 + Math.random() * 11, vx = Math.cos(f) * h, vy = Math.sin(f) * h - 6;
+    if(i % 4 === 0) talas(x, y, vx, vy);
+    else parcalar.push({x, y, vx, vy, r: f, b: 6 + Math.random() * 7, renk: RENK[i % 5]});
+  }
+}
+function kutla(){
+  if(sakin) return;
+  [.5, .2, .8, .35, .65].forEach((q, i) => setTimeout(() => patlat(innerWidth * q, innerHeight * (.25 + i % 2 * .15)), i * 280));
+}
+function parcaCiz(dt){
+  k.clearRect(0, 0, innerWidth, innerHeight);
+  const a = dt * 60;
+  for(const p of parcalar){
+    p.vx *= .98 ** a; p.vy = p.vy * .98 ** a + .25 * a; p.x += p.vx * a; p.y += p.vy * a; p.r += .15 * a;
+    k.save(); k.translate(p.x, p.y); k.rotate(p.r);
+    if(p.kivrik){ // yay gibi kıvrılmış talaş
+      k.strokeStyle = p.renk; k.lineWidth = 2; k.beginPath();
+      for(let i = 0; i <= 20; i++) k.lineTo(i * .8 - 8 + Math.cos(i * .95) * p.b, Math.sin(i * .95) * p.b);
+      k.stroke();
+    } else { k.fillStyle = p.renk; k.fillRect(-p.b / 2, -p.b / 4, p.b, p.b / 2); }
+    k.restore();
+  }
+  parcalar = parcalar.filter(p => p.y < innerHeight + 20);
+}
+
+function kare(simdi){
+  const dt = Math.min(.05, (simdi - onceki) / 1000 || 0); onceki = simdi;
+  if(t >= 0) t += dt;
+  sahneCiz(dt); parcaCiz(dt);
+  requestAnimationFrame(kare);
+}
+requestAnimationFrame(kare);
+
+/* ---------- Düğmeler ---------- */
+function tornala(){ sifirla(); bitti = mum = false; t = sakin ? KESIM + 1.3 : 0; $('ana').hidden = true; }
+$('ana').onclick = () => {
+  if(t < 0){
+    $('sayfa').classList.add('kutlama');
+    $('baslik').textContent = 'İyi ki doğdun emmi oğlu!';
+    $('alt').textContent = 'Pastan tezgâhta, az bekle.';
+    $('kac').hidden = $('etiket').hidden = true;
+    $('isemri').hidden = false;
+    scrollTo(0, 0); kutla(); tornala();
+  } else if(mum){
+    calsin = true;
+    if(hazir) oynatici.playVideo(); // tıklamanın içinde olmalı, yoksa telefon sesi engeller
+    mum = false; kutla();
+    $('alt').textContent = 'Dileğin tuttu, çaylar senden.';
+    $('ana').textContent = 'Bir pasta daha tornala';
+  } else { $('alt').textContent = 'Pastan tezgâhta, az bekle.'; kutla(); tornala(); }
+};
+addEventListener('pointerdown', e => { if(t >= 0 && !sakin && !e.target.closest('button')) patlat(e.clientX, e.clientY, 40); });
+
+// Kaçan düğme
+const yazilar = ['Paydos yok bugün', 'Yakalayamazsın', 'Boşuna uğraşma', 'Pes et emmi oğlu'];
+let n = 0;
+function kacir(e){
+  e.preventDefault();
+  const x = (n % 2 ? 1 : -1) * (30 + Math.random() * 50), y = Math.random() * 60;
+  $('kac').style.transform = `translate(${x}px, ${y}px)`;
+  $('kac').textContent = yazilar[n++ % yazilar.length];
+}
+$('kac').addEventListener('pointerenter', kacir);
+$('kac').addEventListener('pointerdown', kacir);
+$('kac').addEventListener('click', kacir);
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
