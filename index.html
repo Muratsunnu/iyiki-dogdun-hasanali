@@ -109,7 +109,7 @@ const $ = id => document.getElementById(id);
 /* ---------- Şarkı ---------- */
 const sarki = $('sarki');
 let calsin = false;
-// Telefon sesi ancak dokunuşla açar: kepenk düğmesinde şarkı sessizce başlar, mumlar sönünce duyulur
+// Telefon sesi ancak dokunuşla açar: kepenk düğmesinde şarkı sessizce başlar, doğum günü düğmesinde duyulur
 function isit(){ if(!calsin && sarki.paused){ sarki.muted = true; sarki.play().catch(() => {}); } }
 function sesiAc(){
   if(!calsin){ calsin = true; sarki.currentTime = 0; }
@@ -338,6 +338,7 @@ requestAnimationFrame(kare);
 function tornala(){ sifirla(); bitti = mum = false; t = sakin ? KESIM + 1.3 : 0; $('ana').hidden = true; }
 $('ana').onclick = () => {
   if(t < 0){
+    sesiAc(); // tıklamanın içinde olmalı, yoksa telefon sesi engeller
     $('sayfa').classList.add('kutlama');
     $('baslik').textContent = 'İyi ki doğdun emmi oğlu!';
     $('alt').textContent = 'Pastan tezgâhta, az bekle.';
@@ -345,7 +346,6 @@ $('ana').onclick = () => {
     $('isemri').hidden = false;
     scrollTo(0, 0); kutla(); tornala();
   } else if(mum){
-    sesiAc(); // tıklamanın içinde olmalı, yoksa telefon sesi engeller
     mum = false; kutla();
     $('alt').textContent = 'Dileğin tuttu, çaylar senden.';
     $('ana').textContent = 'Bir pasta daha tornala';
